@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Belajar & Kuis Katakana Interaktif (Edisi 3)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@500;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans JP', sans-serif;
+    }
+    .jp-font {
+      font-family: 'Noto Sans JP', sans-serif;
+    }
+    /* Custom scrollbar for tables on small screens */
+    .table-scroll::-webkit-scrollbar {
+      height: 6px;
+    }
+    .table-scroll::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 999px;
+    }
+    .table-scroll::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 999px;
+    }
+    /* Reference Table Colors matching the original image */
+    .tbl-left-hdr { background-color: #ea580c; color: #ffffff; }
+    .tbl-left-cell { background-color: #1e3a5f; color: #ffffff; }
+    .tbl-left-empty { background-color: #8f855c; }
+    .tbl-left-special { background-color: #2563eb; color: #ffffff; }
+    .tbl-left-special-hdr { background-color: #d6cfa7; color: #1e293b; }
+    .tbl-right-hdr { background-color: #6b4c7a; color: #ffffff; }
+    .tbl-right-cell { background-color: #e8bfc2; color: #0f172a; }
+    .tbl-right-empty { background-color: #7f2d2b; }
+    .sub-yellow { color: #fde047; }
+    .char-btn {
+      transition: transform 0.08s ease, background-color 0.15s ease;
+    }
+    .char-btn:active {
+      transform: scale(0.93);
+    }
+    .fade-in {
+      animation: fadeIn 0.25s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 text-white shadow-lg sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 py-3 sm:py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-orange-500 flex items-center justify-center font-extrabold text-xl jp-font shadow">
+          カ
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight leading-tight">
+            Belajar Katakana Interaktif (Edisi 3)
+          </h1>
+          <p class="text-xs text-slate-300">Ringkasan Materi (Slide 11 → 1) & Kuis Ubah Nama Indonesia</p>
+        </div>
+      </div>
+
+      <!-- Tab Switcher -->
+      <nav class="flex bg-slate-800/80 p-1 rounded-xl border border-slate-700 w-full sm:w-auto">
+        <button id="tab-materi" onclick="switchTab('materi')"
+          class="flex-1 sm:flex-initial px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-orange-500 text-white shadow">
+          📚 Ringkasan Materi
+        </button>
+        <button id="tab-kuis" onclick="switchTab('kuis')"
+          class="flex-1 sm:flex-initial px-4 py-2 rounded-lg text-sm font-semibold transition-all text-slate-300 hover:text-white">
+          ✍️ Kuis Interaktif
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-5 sm:py-6 space-y-6">
+
+    <!-- ==================== TAB 1: RINGKASAN MATERI ==================== -->
+    <section id="section-materi" class="space-y-5 fade-in">
+      <!-- Intro & Navigation Pills -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Ringkasan Detail Materi (Urutan Akhir ke Awal)</h2>
+            <p class="text-sm text-slate-600">Pilih slide di bawah untuk lompat cepat, atau gulir dari Slide 11 sampai Slide 1.</p>
+          </div>
+          <button onclick="switchTab('kuis')"
+            class="self-start sm:self-auto px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold shadow-sm transition">
+            Langsung Kerjakan Kuis →
+          </button>
+        </div>
+        <div class="flex flex-wrap gap-2 text-xs font-semibold">
+          <a href="#slide-11" class="px-3 py-1.5 rounded-full bg-slate-100 hover:bg-orange-100 hover:text-orange-700 transition">Slide 11</a>
+          <a href="#slide-10" class="px-3 py-1.5 rounded-full bg-slate-100 hover:bg-orange-100 hover:text-orange-700 transition">Slide 10</a>
+          <a href="#slide-9" class="px-3 py-1.5 rounded-full bg-slate-100 hover:bg-orange-100 hover:text-orange-700 transition">Slide 9</a>
+          <a href="#slide-8" class="px-3 py-1.5 rounded-full bg-slate-100 hover:bg-orange-100 hover:text-orange-700 transition">Slide 8</a>
+          <a href="#slide-7-6" class="px-3 py-1.5 rounded-full bg-slate-100 hover:bg-orange-100 hover:text-orange-700 transition">Slide 7 & 6</a>
+          <a href="#slide-5" class="px-3 py-1.5 rounded-full bg-slate-100 hover:bg-orange-100 hover:text-orange-700 transition">Slide 5</a>
+          <a href="#slide-4" class="px-3 py-1.5 rounded-full bg-slate-100 hover:bg-orange-100 hover:text-orange-700 transition">Slide 4</a>
+          <a href="#slide-3-2" class="px-3 py-1.5 rounded-full bg-slate-100 hover:bg-orange-100 hover:text-orange-700 transition">Slide 3 & 2</a>
+          <a href="#slide-1" class="px-3 py-1.5 rounded-full bg-slate-100 hover:bg-orange-100 hover:text-orange-700 transition">Slide 1</a>
+        </div>
+      </div>
+
+      <!-- Slide 11 (Updated with 13 New Names) -->
+      <article id="slide-11" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden scroll-mt-24">
+        <div class="bg-slate-900 text-white px-5 py-3 flex items-center justify-between">
+          <h3 class="font-bold">Slide 11 — Soal Latihan</h3>
+          <span class="text-xs px-2.5 py-0.5 rounded-full bg-orange-500 font-semibold">Akhir PPT</span>
+        </div>
+        <div class="p-5 space-y-3">
+          <p class="text-sm text-slate-700">Instruksi untuk menuliskan nama lengkap masing-masing serta mengubah daftar nama baru berikut ke dalam huruf <strong>Katakana</strong>:</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-lg bg-blue-50 text-blue-800 border border-blue-200 font-semibold text-sm">ARIF</span>
+            <span class="px-3 py-1 rounded-lg bg-blue-50 text-blue-800 border border-blue-200 font-semibold text-sm">SINTA</span>
+            <span class="px-3 py-1 rounded-lg bg-blue-50 text-blue-800 border border-blue-200 font-semibold text-sm">DEWI</span>
+            <span class="px-3 py-1 rounded-lg bg-blue-50 text-blue-800 border border-blue-200 font-semibold text-sm">FAJAR</span>
+            <span class="px-3 py-1 rounded-lg bg-blue-50 text-blue-800 border border-blue-200 font-semibold text-sm">LINA</span>
+            <span class="px-3 py-1 rounded-lg bg-blue-50 text-blue-800 border border-blue-200 font-semibold text-sm">BAGAS</span>
+            <span class="px-3 py-1 rounded-lg bg-blue-50 text-blue-800 border border-blue-200 font-semibold text-sm">CINDY</span>
+            <span class="px-3 py-1 rounded-lg bg-blue-50 text-blue-800 border border-blue-200 font-semibold text-sm">EKO</span>
+            <span class="px-3 py-1 rounded-lg bg-blue-50 text-blue-800 border border-blue-200 font-semibold text-sm">HANIF</span>
+            <span class="px-3 py-1 rounded-lg bg-blue-50 text-blue-800 border border-blue-200 font-semibold text-sm">ZAKI</span>
+            <span class="px-3 py-1 rounded-lg bg-blue-50 text-blue-800 border border-blue-200 font-semibold text-sm">MELISA</span>
+            <span class="px-3 py-1 rounded-lg bg-blue-50 text-blue-800 border border-blue-200 font-semibold text-sm">TONO</span>
+            <span class="px-3 py-1 rounded-lg bg-blue-50 text-blue-800 border border-blue-200 font-semibold text-sm">VINA</span>
+          </div>
+          <p class="text-xs text-slate-500">Semua nama di atas sudah tersedia di tab <strong>Kuis Interaktif</strong> lengkap dengan koreksi otomatis dan penjelasan aturannya.</p>
+        </div>
+      </article>
+
+      <!-- Slide 10 -->
+      <article id="slide-10" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden scroll-mt-24">
+        <div class="bg-rose-800 text-white px-5 py-3 flex items-center justify-between">
+          <h3 class="font-bold">Slide 10 — Catatan Penting: Sokuon (ッ Kecil)</h3>
+          <span class="text-xs px-2.5 py-0.5 rounded-full bg-white/20 font-semibold">Konsonan Ganda</span>
+        </div>
+        <div class="p-5 space-y-3 text-sm text-slate-700">
+          <p><strong>Sokuon (<span class="jp-font font-bold text-rose-700 text-base">ッ</span>)</strong> adalah huruf <em>tsu</em> (<span class="jp-font font-bold">ツ</span>) yang ditulis dengan ukuran <strong>kecil</strong> untuk menandakan konsonan ganda (dobel) dalam suatu nama atau kata serapan.</p>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div class="bg-rose-50 border border-rose-200 rounded-xl p-3 flex items-center justify-between">
+              <span class="font-bold text-slate-800">RAYYAN</span>
+              <span class="jp-font text-lg font-extrabold text-rose-700">ラッヤ <span class="text-xs font-normal text-slate-500">(lengkap: ラッヤン)</span></span>
+            </div>
+            <div class="bg-rose-50 border border-rose-200 rounded-xl p-3 flex items-center justify-between">
+              <span class="font-bold text-slate-800">FEBBY</span>
+              <span class="jp-font text-lg font-extrabold text-rose-700">フェッビ</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Slide 9 -->
+      <article id="slide-9" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden scroll-mt-24">
+        <div class="bg-amber-700 text-white px-5 py-3">
+          <h3 class="font-bold">Slide 9 — Catatan Penting: Huruf H, Pelafalan, dan Huruf L</h3>
+        </div>
+        <div class="p-5 grid sm:grid-cols-3 gap-4 text-sm">
+          <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 space-y-2">
+            <div class="font-bold text-amber-900">1. Huruf H diganti vokal panjang (<span class="jp-font">ー</span>)</div>
+            <p class="text-slate-700">Huruf <strong>H</strong> yang berada di akhir/tengah tidak ditulis sebagai <em>ha/hi/hu</em>, melainkan memanjangkan vokal sebelumnya.</p>
+            <div class="bg-white rounded-lg p-2.5 border border-amber-200 font-semibold">
+              SARAH → SA RA → <span class="jp-font text-amber-700">サラー</span>
+            </div>
+          </div>
+          <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 space-y-2">
+            <div class="font-bold text-amber-900">2. Sesuaikan dengan lafal (bunyi)</div>
+            <p class="text-slate-700">Penulisan Katakana mengikuti cara pengucapan asli, bukan ejaan huruf latinnya.</p>
+            <div class="bg-white rounded-lg p-2.5 border border-amber-200 font-semibold space-y-1">
+              <div>SOEMANTO → <span class="text-amber-700">SU MAN TO</span></div>
+              <div>MAUREEN → MAURIN → <span class="jp-font text-amber-700">マウリン</span></div>
+            </div>
+          </div>
+          <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 space-y-2">
+            <div class="font-bold text-amber-900">3. Huruf L diganti huruf R</div>
+            <p class="text-slate-700">Bahasa Jepang tidak memiliki bunyi <strong>L</strong>, sehingga selalu ditulis menggunakan baris <strong>R</strong>.</p>
+            <div class="bg-white rounded-lg p-2.5 border border-amber-200 font-semibold">
+              LOLY → RORI → <span class="jp-font text-amber-700">ロリ</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Slide 8 -->
+      <article id="slide-8" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden scroll-mt-24">
+        <div class="bg-blue-800 text-white px-5 py-3">
+          <h3 class="font-bold">Slide 8 — Catatan Penting: Konsonan Mati (S, K, M, T, D, N)</h3>
+        </div>
+        <div class="p-5 grid sm:grid-cols-3 gap-4 text-sm">
+          <div class="bg-blue-50 border border-blue-200 rounded-xl p-4 space-y-2">
+            <div class="font-bold text-blue-900">1. Konsonan (S, K, M, dll.) ditambah -u</div>
+            <div class="bg-white rounded-lg p-2.5 border border-blue-200 space-y-1 font-semibold">
+              <div>ANIS → A-NI-SU (<span class="jp-font text-blue-700">アニス</span>)</div>
+              <div>RIZKI → RI-ZU-KI → <span class="jp-font text-blue-700">リズキ</span></div>
+              <div>SRI → SU-RI → <span class="jp-font text-blue-700">スリ</span></div>
+            </div>
+          </div>
+          <div class="bg-blue-50 border border-blue-200 rounded-xl p-4 space-y-2">
+            <div class="font-bold text-blue-900">2. Konsonan T & D ditambah -o</div>
+            <div class="bg-white rounded-lg p-2.5 border border-blue-200 space-y-1 font-semibold">
+              <div>MAMAT → MA-MA-TO (<span class="jp-font text-blue-700">ママト</span>)</div>
+              <div>ADRA → A-DO-RA → <span class="jp-font text-blue-700">アドラ</span></div>
+            </div>
+          </div>
+          <div class="bg-blue-50 border border-blue-200 rounded-xl p-4 space-y-2">
+            <div class="font-bold text-blue-900">3. Konsonan “N” = huruf khusus <span class="jp-font">ン</span></div>
+            <div class="bg-white rounded-lg p-2.5 border border-blue-200 space-y-1 font-semibold">
+              <div>HASAN → <span class="jp-font text-blue-700">ハサン</span></div>
+              <p class="text-xs font-normal text-slate-600 mt-1">Berdiri sendiri tanpa vokal tambahan.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Slide 7 & 6 -->
+      <article id="slide-7-6" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden scroll-mt-24">
+        <div class="bg-indigo-800 text-white px-5 py-3">
+          <h3 class="font-bold">Slide 7 & 6 — Tabel Lengkap Huruf Katakana</h3>
+        </div>
+        <div class="p-4 sm:p-5 space-y-3">
+          <p class="text-sm text-slate-700">Memuat Katakana Dasar (Seion), Bunyi Khusus Asing (Tokushuon: Ti, Tu, Di, Du, F, V, W), Huruf Berbunyi Tebal (Dakuon/Handakuon: G, Z, D, B, P), dan Huruf Gabungan (Youon).</p>
+          <div id="ref-table-materi"></div>
+        </div>
+      </article>
+
+      <!-- Slide 5 -->
+      <article id="slide-5" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden scroll-mt-24">
+        <div class="bg-emerald-800 text-white px-5 py-3">
+          <h3 class="font-bold">Slide 5 — Panduan Ringkas Urutan Goresan (Stroke Order)</h3>
+        </div>
+        <div class="p-5 space-y-3 text-sm text-slate-700">
+          <p>Aturan umum menulis Katakana: gores dari <strong>kiri ke kanan</strong>, dari <strong>atas ke bawah</strong>. Dalam format tradisional Jepang, tabel dibaca dari kolom paling kanan (A) ke kiri (W & N).</p>
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-center jp-font">
+            <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200"><div class="font-bold text-emerald-900">A</div><div class="text-lg">ア イ ウ エ オ</div></div>
+            <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200"><div class="font-bold text-emerald-900">K</div><div class="text-lg">カ キ ク ケ コ</div></div>
+            <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200"><div class="font-bold text-emerald-900">S</div><div class="text-lg">サ シ ス セ ソ</div></div>
+            <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200"><div class="font-bold text-emerald-900">T</div><div class="text-lg">タ チ ツ テ ト</div></div>
+            <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200"><div class="font-bold text-emerald-900">N</div><div class="text-lg">ナ ニ ヌ ネ ノ</div></div>
+            <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200"><div class="font-bold text-emerald-900">H</div><div class="text-lg">ハ ヒ フ ヘ ホ</div></div>
+            <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200"><div class="font-bold text-emerald-900">M</div><div class="text-lg">マ ミ ム メ モ</div></div>
+            <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200"><div class="font-bold text-emerald-900">Y</div><div class="text-lg">ヤ ユ ヨ</div></div>
+            <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200"><div class="font-bold text-emerald-900">R</div><div class="text-lg">ラ リ ル レ ロ</div></div>
+            <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200"><div class="font-bold text-emerald-900">W / N</div><div class="text-lg">ワ ヲ ン</div></div>
+          </div>
+          <p class="text-xs text-slate-500">Tips: Perhatikan perbedaan arah goresan antara <strong>シ (shi)</strong> & <strong>ツ (tsu)</strong>, serta <strong>ソ (so)</strong> & <strong>ン (n)</strong>.</p>
+        </div>
+      </article>
+
+      <!-- Slide 4 -->
+      <article id="slide-4" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden scroll-mt-24">
+        <div class="bg-slate-700 text-white px-5 py-3">
+          <h3 class="font-bold">Slide 4 — Tabel Katakana Dasar (カタカナ)</h3>
+        </div>
+        <div class="p-5 overflow-x-auto table-scroll">
+          <table class="w-full min-w-[460px] text-center border-collapse rounded-xl overflow-hidden text-sm jp-font">
+            <thead>
+              <tr class="bg-slate-800 text-white">
+                <th class="p-2 border border-slate-600"></th>
+                <th class="p-2 border border-slate-600">a</th>
+                <th class="p-2 border border-slate-600">i</th>
+                <th class="p-2 border border-slate-600">u</th>
+                <th class="p-2 border border-slate-600">e</th>
+                <th class="p-2 border border-slate-600">o</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr><th class="bg-slate-100 p-2 font-bold">Vokal</th><td class="p-2">ア (a)</td><td class="p-2">イ (i)</td><td class="p-2">ウ (u)</td><td class="p-2">エ (e)</td><td class="p-2">オ (o)</td></tr>
+              <tr><th class="bg-slate-100 p-2 font-bold">K</th><td class="p-2">カ (ka)</td><td class="p-2">キ (ki)</td><td class="p-2">ク (ku)</td><td class="p-2">ケ (ke)</td><td class="p-2">コ (ko)</td></tr>
+              <tr><th class="bg-slate-100 p-2 font-bold">S</th><td class="p-2">サ (sa)</td><td class="p-2">シ (shi)</td><td class="p-2">ス (su)</td><td class="p-2">セ (se)</td><td class="p-2">ソ (so)</td></tr>
+              <tr><th class="bg-slate-100 p-2 font-bold">T</th><td class="p-2">タ (ta)</td><td class="p-2">チ (chi)</td><td class="p-2">ツ (tsu)</td><td class="p-2">テ (te)</td><td class="p-2">ト (to)</td></tr>
+              <tr><th class="bg-slate-100 p-2 font-bold">N</th><td class="p-2">ナ (na)</td><td class="p-2">ニ (ni)</td><td class="p-2">ヌ (nu)</td><td class="p-2">ネ (ne)</td><td class="p-2">ノ (no)</td></tr>
+              <tr><th class="bg-slate-100 p-2 font-bold">H</th><td class="p-2">ハ (ha)</td><td class="p-2">ヒ (hi)</td><td class="p-2">フ (fu)</td><td class="p-2">ヘ (he)</td><td class="p-2">ホ (ho)</td></tr>
+              <tr><th class="bg-slate-100 p-2 font-bold">M</th><td class="p-2">マ (ma)</td><td class="p-2">ミ (mi)</td><td class="p-2">ム (mu)</td><td class="p-2">メ (me)</td><td class="p-2">モ (mo)</td></tr>
+              <tr><th class="bg-slate-100 p-2 font-bold">Y</th><td class="p-2">ヤ (ya)</td><td class="p-2 bg-slate-100">-</td><td class="p-2">ユ (yu)</td><td class="p-2 bg-slate-100">-</td><td class="p-2">ヨ (yo)</td></tr>
+              <tr><th class="bg-slate-100 p-2 font-bold">R</th><td class="p-2">ラ (ra)</td><td class="p-2">リ (ri)</td><td class="p-2">ル (ru)</td><td class="p-2">レ (re)</td><td class="p-2">ロ (ro)</td></tr>
+              <tr><th class="bg-slate-100 p-2 font-bold">W</th><td class="p-2">ワ (wa)</td><td class="p-2 bg-slate-100">-</td><td class="p-2 bg-slate-100">-</td><td class="p-2 bg-slate-100">-</td><td class="p-2">ヲ (wo)</td></tr>
+              <tr><th class="bg-slate-100 p-2 font-bold">N</th><td class="p-2" colspan="5">ン (n)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- Slide 3 & 2 -->
+      <article id="slide-3-2" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden scroll-mt-24">
+        <div class="bg-teal-800 text-white px-5 py-3">
+          <h3 class="font-bold">Slide 3 & 2 — Jenis-Jenis Huruf Bahasa Jepang</h3>
+        </div>
+        <div class="p-5 grid sm:grid-cols-2 lg:grid-cols-4 gap-3 text-sm">
+          <div class="p-4 rounded-xl bg-teal-50 border border-teal-200 space-y-1">
+            <div class="font-extrabold text-teal-900">1. KANJI</div>
+            <p class="text-slate-700">Diadopsi dari karakter huruf bahasa China.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-teal-50 border border-teal-200 space-y-1">
+            <div class="font-extrabold text-teal-900">2. HIRAGANA</div>
+            <p class="text-slate-700">Digunakan untuk menulis kata-kata asli dari Jepang.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-orange-50 border border-orange-300 space-y-1">
+            <div class="font-extrabold text-orange-800">3. KATAKANA</div>
+            <p class="text-slate-700">Digunakan untuk menulis kata-kata serapan dari bahasa asing serta <strong>nama orang asing & nama negara</strong>.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-teal-50 border border-teal-200 space-y-1">
+            <div class="font-extrabold text-teal-900">4. ROMAJI</div>
+            <p class="text-slate-700">Menulis bahasa Jepang menggunakan abjad latin untuk memudahkan pemula.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Slide 1 -->
+      <article id="slide-1" class="bg-gradient-to-r from-slate-900 to-blue-950 text-white rounded-2xl shadow-sm p-6 text-center space-y-2 scroll-mt-24">
+        <div class="text-xs uppercase tracking-widest text-orange-400 font-bold">Slide 1 — Halaman Judul</div>
+        <h3 class="text-2xl sm:text-3xl font-extrabold tracking-tight">HURUF JEPANG — KATAKANA</h3>
+        <p class="text-sm text-slate-300">Oleh: <strong>DENOK SUSANTI, SS</strong> | BAHASA JEPANG</p>
+      </article>
+    </section>
+
+    <!-- ==================== TAB 2: KUIS INTERAKTIF ==================== -->
+    <section id="section-kuis" class="hidden space-y-5 fade-in">
+      <!-- Quiz Card -->
+      <div id="quiz-card" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <!-- Progress Header -->
+        <div class="bg-slate-900 text-white px-5 py-3 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span id="quiz-counter" class="text-sm font-bold bg-orange-500 px-3 py-1 rounded-full">Soal 1 / 13</span>
+            <span id="quiz-score-badge" class="text-sm font-semibold text-emerald-300">Skor: 0</span>
+          </div>
+          <div class="flex items-center gap-2 text-xs">
+            <button onclick="prevQuestion()" class="px-3 py-1 rounded-lg bg-slate-700 hover:bg-slate-600 transition font-semibold">← Prev</button>
+            <button onclick="nextQuestion()" class="px-3 py-1 rounded-lg bg-slate-700 hover:bg-slate-600 transition font-semibold">Next →</button>
+          </div>
+        </div>
+        <!-- Progress Bar -->
+        <div class="h-1.5 w-full bg-slate-200">
+          <div id="quiz-progress" class="h-1.5 bg-orange-500 transition-all duration-300" style="width: 7.7%"></div>
+        </div>
+
+        <div class="p-4 sm:p-6 space-y-5">
+          <!-- Question Display -->
+          <div class="text-center space-y-2 py-2">
+            <p class="text-xs sm:text-sm font-semibold text-slate-500 uppercase tracking-wider">Ubahlah nama berikut ke huruf Katakana:</p>
+            <div id="quiz-question-name" class="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-wide">ARIF</div>
+            <p class="text-xs text-slate-500">Gunakan keyboard virtual Katakana di bawah atau klik langsung huruf di Tabel Referensi!</p>
+          </div>
+
+          <!-- Input Area -->
+          <div class="max-w-xl mx-auto space-y-3">
+            <div class="flex gap-2">
+              <input id="quiz-input" type="text" autocomplete="off"
+                placeholder="Ketik atau klik huruf Katakana..."
+                class="flex-1 text-center text-2xl sm:text-3xl font-bold jp-font px-4 py-3 rounded-xl border-2 border-slate-300 focus:border-blue-500 focus:outline-none bg-slate-50 focus:bg-white transition" />
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap justify-center gap-2">
+              <button onclick="backspaceChar()"
+                class="px-4 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-sm font-semibold transition">
+                ⌫ Hapus
+              </button>
+              <button onclick="clearInput()"
+                class="px-4 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-sm font-semibold transition">
+                Bersihkan
+              </button>
+              <button id="btn-check" onclick="checkAnswer()"
+                class="px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold shadow transition">
+                ✓ Cek Jawaban
+              </button>
+              <button id="btn-next" onclick="nextQuestion()"
+                class="hidden px-6 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-sm font-bold shadow transition">
+                Soal Berikutnya →
+              </button>
+            </div>
+          </div>
+
+          <!-- Feedback Box (Hidden until Checked) -->
+          <div id="quiz-feedback" class="hidden max-w-2xl mx-auto rounded-xl p-4 border text-sm fade-in"></div>
+
+          <!-- Quick Special Symbols Virtual Keyboard -->
+          <div class="max-w-3xl mx-auto bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-600 uppercase tracking-wide">Keyboard Virtual Cepat (Tambahan & Tanda)</span>
+              <span class="text-[11px] text-slate-500">Klik huruf di tabel bawah untuk mengetik juga</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button onclick="insertChar('ー')" class="char-btn jp-font px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-orange-50 hover:border-orange-400 font-bold text-base shadow-sm" title="Vokal Panjang (ー)">ー <span class="text-[10px] text-slate-500 font-sans">panjang</span></button>
+              <button onclick="insertChar('ッ')" class="char-btn jp-font px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-orange-50 hover:border-orange-400 font-bold text-base shadow-sm" title="Sokuon / Tsu kecil">ッ <span class="text-[10px] text-slate-500 font-sans">kecil</span></button>
+              <button onclick="insertChar('ャ')" class="char-btn jp-font px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-orange-50 hover:border-orange-400 font-bold text-base shadow-sm">ャ</button>
+              <button onclick="insertChar('ュ')" class="char-btn jp-font px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-orange-50 hover:border-orange-400 font-bold text-base shadow-sm">ュ</button>
+              <button onclick="insertChar('ョ')" class="char-btn jp-font px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-orange-50 hover:border-orange-400 font-bold text-base shadow-sm">ョ</button>
+              <button onclick="insertChar('ァ')" class="char-btn jp-font px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-orange-50 hover:border-orange-400 font-bold text-base shadow-sm">ァ</button>
+              <button onclick="insertChar('ィ')" class="char-btn jp-font px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-orange-50 hover:border-orange-400 font-bold text-base shadow-sm">ィ</button>
+              <button onclick="insertChar('ゥ')" class="char-btn jp-font px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-orange-50 hover:border-orange-400 font-bold text-base shadow-sm">ゥ</button>
+              <button onclick="insertChar('ェ')" class="char-btn jp-font px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-orange-50 hover:border-orange-400 font-bold text-base shadow-sm">ェ</button>
+              <button onclick="insertChar('ォ')" class="char-btn jp-font px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-orange-50 hover:border-orange-400 font-bold text-base shadow-sm">ォ</button>
+              <button onclick="insertChar('ン')" class="char-btn jp-font px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-orange-50 hover:border-orange-400 font-bold text-base shadow-sm">ン <span class="text-[10px] text-slate-500 font-sans">n</span></button>
+            </div>
+          </div>
+
+          <!-- Numbered Question Pills -->
+          <div class="pt-2 border-t border-slate-100">
+            <div id="quiz-pills" class="flex flex-wrap justify-center gap-1.5"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Summary Result Card (Hidden until finished) -->
+      <div id="quiz-result" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 text-center space-y-4 fade-in">
+        <div class="w-16 h-16 mx-auto rounded-full bg-orange-100 text-orange-600 flex items-center justify-center text-3xl">🎉</div>
+        <h2 class="text-2xl font-extrabold text-slate-900">Kuis Selesai!</h2>
+        <p id="result-text" class="text-base text-slate-700"></p>
+        <div class="flex justify-center gap-3 pt-2">
+          <button onclick="restartQuiz()"
+            class="px-6 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold shadow transition">
+            ↻ Ulangi Kuis
+          </button>
+          <button onclick="switchTab('materi')"
+            class="px-6 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold transition">
+            Lihat Materi Lagi
+          </button>
+        </div>
+      </div>
+
+      <!-- Always-visible Full Reference Table below Quiz -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+          <h3 class="text-base sm:text-lg font-bold text-slate-900">Tabel Referensi Katakana Lengkap</h3>
+          <span class="text-xs font-medium text-blue-600">Klik huruf di tabel ini untuk langsung memasukkannya ke kotak jawaban!</span>
+        </div>
+        <div id="ref-table-kuis"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500 mt-6">
+    Disusun dari <strong>MATERI KATAKANA NEW.pdf</strong> (Denok Susanti, SS) • Aplikasi Interaktif Belajar Bahasa Jepang
+  </footer>
+
+  <script>
+    // ================= DATA SOAL KUIS (13 NAMA EDISI 3) =================
+    const quizData = [
+      {
+        name: "ARIF",
+        accepted: ["アリフ"],
+        display: "アリフ",
+        romaji: "A-ri-fu",
+        explanation: "Terdiri dari ア (a), リ (ri), dan konsonan mati F ditambah vokal -u menjadi フ (fu)."
+      },
+      {
+        name: "SINTA",
+        accepted: ["シンタ"],
+        display: "シンタ",
+        romaji: "Shi-n-ta",
+        explanation: "S+I menjadi シ (shi), konsonan N berdiri sendiri menjadi ン (n), dan タ (ta)."
+      },
+      {
+        name: "DEWI",
+        accepted: ["デウィ"],
+        display: "デウィ",
+        romaji: "De-wi",
+        explanation: "Terdiri dari デ (de) dan bunyi khusus W+I yaitu ウィ (wi)."
+      },
+      {
+        name: "FAJAR",
+        accepted: ["ファジャル", "ファジャール"],
+        display: "ファジャル",
+        romaji: "Fa-ja-ru",
+        explanation: "F+A menjadi ファ (fa), ジャ (ja), dan konsonan mati R ditambah -u menjadi ル (ru)."
+      },
+      {
+        name: "LINA",
+        accepted: ["リナ", "リーナ"],
+        display: "リナ",
+        romaji: "Ri-na",
+        explanation: "Huruf L diganti baris R → リ (ri), lalu ナ (na)."
+      },
+      {
+        name: "BAGAS",
+        accepted: ["バガス"],
+        display: "バガス",
+        romaji: "Ba-ga-su",
+        explanation: "Terdiri dari バ (ba), ガ (ga), dan konsonan mati S ditambah -u menjadi ス (su)."
+      },
+      {
+        name: "CINDY",
+        accepted: ["シンディ"],
+        display: "シンディ",
+        romaji: "Shi-n-di",
+        explanation: "Sesuai lafal dibaca Sindi: シ (shi), ン (n), dan bunyi khusus D+I → ディ (di)."
+      },
+      {
+        name: "EKO",
+        accepted: ["エコ"],
+        display: "エコ",
+        romaji: "E-ko",
+        explanation: "Terdiri dari vokal エ (e) dan コ (ko)."
+      },
+      {
+        name: "HANIF",
+        accepted: ["ハニフ"],
+        display: "ハニフ",
+        romaji: "Ha-ni-fu",
+        explanation: "Terdiri dari ハ (ha), ニ (ni), dan konsonan mati F ditambah -u menjadi フ (fu)."
+      },
+      {
+        name: "ZAKI",
+        accepted: ["ザキ"],
+        display: "ザキ",
+        romaji: "Za-ki",
+        explanation: "Terdiri dari ザ (za) dan キ (ki)."
+      },
+      {
+        name: "MELISA",
+        accepted: ["メリサ"],
+        display: "メリサ",
+        romaji: "Me-ri-sa",
+        explanation: "Terdiri dari メ (me), huruf L diganti R → リ (ri), dan サ (sa)."
+      },
+      {
+        name: "TONO",
+        accepted: ["トノ"],
+        display: "トノ",
+        romaji: "To-no",
+        explanation: "Terdiri dari ト (to) dan ノ (no)."
+      },
+      {
+        name: "VINA",
+        accepted: ["ヴィナ", "ビナ"],
+        display: "ヴィナ",
+        romaji: "Vi-na",
+        explanation: "V+I menggunakan bunyi khusus ヴィ (vi) diikuti ナ (na). (Dalam pelafalan umum juga bisa ditulis ビナ)."
+      }
+    ];
+
+    // ================= STATE KUIS =================
+    let currentIndex = 0;
+    let score = 0;
+    let answeredMap = {}; // index -> { userAns, isCorrect }
+
+    // ================= TABEL REFERENSI HTML GENERATOR =================
+    function buildReferenceTableHTML(interactive) {
+      const btn = (char, sub = "", extraClass = "") => {
+        const subHTML = sub ? `<div class="text-[10px] leading-none mt-0.5 sub-yellow font-sans font-bold">${sub}</div>` : "";
+        if (interactive) {
+          return `<button type="button" onclick="insertChar('${char}')" class="char-btn w-full h-full py-1.5 px-1 flex flex-col items-center justify-center hover:brightness-110 cursor-pointer ${extraClass}" title="Klik untuk memasukkan ${char}">
+            <span class="jp-font font-bold text-sm sm:text-base leading-tight">${char}</span>${subHTML}
+          </button>`;
+        }
+        return `<div class="w-full h-full py-1.5 px-1 flex flex-col items-center justify-center ${extraClass}">
+          <span class="jp-font font-bold text-sm sm:text-base leading-tight">${char}</span>${subHTML}
+        </div>`;
+      };
+
+      const leftTable = `
+        <table class="w-full border-collapse text-center text-xs sm:text-sm border border-white/60 shadow-sm">
+          <thead>
+            <tr>
+              <th class="tbl-left-hdr border border-white/70 p-1.5 w-14"></th>
+              <th class="tbl-left-hdr border border-white/70 p-1.5 font-bold">a</th>
+              <th class="tbl-left-hdr border border-white/70 p-1.5 font-bold">i</th>
+              <th class="tbl-left-hdr border border-white/70 p-1.5 font-bold">U</th>
+              <th class="tbl-left-hdr border border-white/70 p-1.5 font-bold">e</th>
+              <th class="tbl-left-hdr border border-white/70 p-1.5 font-bold">o</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th class="tbl-left-hdr border border-white/70 p-1 font-bold">A</th>
+              <td class="tbl-left-cell border border-white/50 p-0">${btn("ア")}</td>
+              <td class="tbl-left-cell border border-white/50 p-0">${btn("イ")}</td>
+              <td class="tbl-left-cell border border-white/50 p-0">${btn("ウ")}</td>
+              <td class="tbl-left-cell border border-white/50 p-0">${btn("エ")}</td>
+              <td class="tbl-left-cell border border-white/50 p-0">${btn("オ")}</td>
+            </tr>
+            <tr>
+              <th class="tbl-left-hdr border border-white/70 p-1 font-bold">K</th>
+              <td class="tbl-left-cell border border-white/50 p-0">${btn("カ")}</td>
+              <td class="tbl-left-cell border border-white/50 p-0">${btn("キ")}</td>
+              <td class="tbl-left-cell border border-white/50 p-0">${btn("ク")}</td>
+              <td class="tbl-left-cell border border-white/50 p-0">${btn("ケ")}</td>
+              <td class="tbl-left-cell border border-white/50 p-0">${btn("コ")}</td>
+            </tr>
+            <tr>
+              <th class="tbl-left-hdr border border-white/70 p-1 font-bold">S</th>
+              <td class="tbl-left-cell border border-white/50 p-0">${btn("サ")}</td>
+              <td class="tbl-left-cell border border-white/50 p-0">${btn("シ", "SHI")}</td>
+              <td class="tbl-left-cell border border-white/50 p-0">${btn("ス")}</td>
+              <td class="tbl-left-cell border border-white/50 p-0">${btn("セ")}</td>
+              <td class="tbl-left-cell border border-white/50 p-0">${btn("ソ")}</td>
+            </tr>
+            <tr>
+              <th class="tbl-left-hdr border border-white/70 p-1 font-bold">T</th>
+              <td class="tbl-left-cell border border-white/50 p-0">${btn("タ")}</td>
+              <td class="tbl-left-cell border border-white/50 p-0">${btn("チ", "CHI")}</td>
+              <td class="tbl-left-cell border border-white/50 p-0">${btn("ツ", "TSU")}</td>
+              <td class="tbl-left-cell border border-white/50 p-0">${btn("テ")}</td>
+              <td class="tbl-left-cell border border-white/50 p-0">${btn("ト")}</td>
+            </tr>
+            <tr>
+              <th class="tbl-left-hdr border border-white/70 p-1 font-bold">N</th>
+              <td class="tbl-left-cell border border-white/50 p-0">${btn("ナ")}</td>
+              <td class="tbl-left-cell border border-white/50 p-0">${btn("ニ")}</td>
+              <td class="tbl-left-cell border border-white/50 p-0">${btn("ヌ")}</td>
+              <td class="tbl-left-cell border border-white/50 p-0">${btn("ネ")}</td>
+              <td class="tbl-left-cell border border-white/50 p-0">${btn("ノ")}</td>
+            </tr>
+            <tr>
+              <th class="tbl-left-hdr border border-white/70 p-1 font-bold">H</th>
+              <td class="tbl-left-cell border border-white/50 p-0">${btn("ハ")}</td>
+              <td class="tbl-left-cell border border-white/50 p-0">${btn("ヒ")}</td>
+              <td class="tbl-left-cell border border-white/50 p-0">${btn("フ", "FU")}</td>
+              <td class="tbl-left-cell border border-white/50 p-0">${btn("ヘ")}</td>
+              <td class="tbl-left-cell border border-white/50 p-0">${btn("ホ")}</td>
+            </tr>
+            <tr>
+              <th class="tbl-left-hdr border border-white/70 p-1 font-bold">M</th>
+              <td class="tbl-left-cell border border-white/50 p-0">${btn("マ")}</td>
+              <td class="tbl-left-cell border border-white/50 p-0">${btn("ミ")}</td>
+              <td class="tbl-left-cell border border-white/50 p-0">${btn("ム")}</td>
+              <td class="tbl-left-cell border border-white/50 p-0">${btn("メ")}</td>
+              <td class="tbl-left-cell border border-white/50 p-0">${btn("モ")}</td>
+            </tr>
+            <tr>
+              <th class="tbl-left-hdr border border-white/70 p-1 font-bold">Y</th>
+              <td class="tbl-left-cell border border-white/50 p-0">${btn("ヤ")}</td>
+              <td class="tbl-left-empty border border-white/50"></td>
+              <td class="tbl-left-cell border border-white/50 p-0">${btn("ユ")}</td>
+              <td class="tbl-left-empty border border-white/50"></td>
+              <td class="tbl-left-cell border border-white/50 p-0">${btn("ヨ")}</td>
+            </tr>
+            <tr>
+              <th class="tbl-left-hdr border border-white/70 p-1 font-bold">R</th>
+              <td class="tbl-left-cell border border-white/50 p-0">${btn("ラ")}</td>
+              <td class="tbl-left-cell border border-white/50 p-0">${btn("リ")}</td>
+              <td class="tbl-left-cell border border-white/50 p-0">${btn("ル")}</td>
+              <td class="tbl-left-cell border border-white/50 p-0">${btn("レ")}</td>
+              <td class="tbl-left-cell border border-white/50 p-0">${btn("ロ")}</td>
+            </tr>
+            <tr>
+              <th class="tbl-left-hdr border border-white/70 p-1 font-bold">W</th>
+              <td class="tbl-left-cell border border-white/50 p-0">${btn("ワ")}</td>
+              <td class="tbl-left-cell border border-white/50 p-0">${btn("ウィ")}</td>
+              <td class="tbl-left-empty border border-white/50"></td>
+              <td class="tbl-left-cell border border-white/50 p-0">${btn("ウェ")}</td>
+              <td class="tbl-left-cell border border-white/50 p-0">${btn("ウォ")}</td>
+            </tr>
+            <tr>
+              <th class="tbl-left-hdr border border-white/70 p-1 font-bold">N</th>
+              <td class="tbl-left-cell border border-white/50 p-0">${btn("ン", "n")}</td>
+              <td class="tbl-left-empty border border-white/50"></td>
+              <td class="tbl-left-empty border border-white/50"></td>
+              <td class="tbl-left-empty border border-white/50"></td>
+              <td class="tbl-left-empty border border-white/50"></td>
+            </tr>
+            <tr>
+              <th class="tbl-left-hdr border border-white/70 p-1 text-[10px] leading-tight">T<br>Khusus</th>
+              <td class="tbl-left-special border border-white/50 p-0">${btn("ティ", "Ti")}</td>
+              <td class="tbl-left-special border border-white/50 p-0">${btn("トゥ", "Tu")}</td>
+              <th class="tbl-left-special-hdr border border-white/50 p-1 text-[10px] leading-tight">D<br>Khusus</th>
+              <td class="tbl-left-special border border-white/50 p-0">${btn("ディ", "DI")}</td>
+              <td class="tbl-left-special border border-white/50 p-0">${btn("ドゥ", "DU")}</td>
+            </tr>
+            <tr>
+              <th class="tbl-left-hdr border border-white/70 p-1 font-bold">F</th>
+              <td class="tbl-left-cell border border-white/50 p-0">${btn("ファ")}</td>
+              <td class="tbl-left-cell border border-white/50 p-0">${btn("フィ")}</td>
+              <td class="tbl-left-empty border border-white/50"></td>
+              <td class="tbl-left-cell border border-white/50 p-0">${btn("フェ")}</td>
+              <td class="tbl-left-cell border border-white/50 p-0">${btn("フォ")}</td>
+            </tr>
+            <tr>
+              <th class="tbl-left-hdr border border-white/70 p-1 font-bold">V</th>
+              <td class="tbl-left-cell border border-white/50 p-0">${btn("ヴァ")}</td>
+              <td class="tbl-left-cell border border-white/50 p-0">${btn("ヴィ")}</td>
+              <td class="tbl-left-empty border border-white/50"></td>
+              <td class="tbl-left-cell border border-white/50 p-0">${btn("ヴェ")}</td>
+              <td class="tbl-left-cell border border-white/50 p-0">${btn("ヴォ")}</td>
+            </tr>
+          </tbody>
+        </table>
+      `;
+
+      const rightRows = [
+        ["G", ["ガ", "ギ", "グ", "ゲ", "ゴ"]],
+        ["Z", ["ザ", ["ジ", "Ji"], "ズ", "ゼ", "ゾ"]],
+        ["D", ["ダ", ["ヂ", "Ji"], ["ヅ", "ZU"], "デ", "ド"]],
+        ["B", ["バ", "ビ", "ブ", "ベ", "ボ"]],
+        ["P", ["パ", "ピ", "プ", "ペ", "ポ"]],
+        ["KY", ["キャ", null, "キュ", null, "キョ"]],
+        ["GY", ["ギャ", null, "ギュ", null, "ギョ"]],
+        ["MY", ["ミャ", null, "ミュ", null, "ミョ"]],
+        ["NY", ["ニャ", null, "ニュ", null, "ニョ"]],
+        ["RY", ["リャ", null, "リュ", null, "リョ"]],
+        ["HY", ["ヒャ", null, "ヒュ", null, "ヒョ"]],
+        ["BY", ["ビャ", null, "ビュ", null, "ビョ"]],
+        ["PY", ["ピャ", null, "ピュ", null, "ピョ"]],
+        ["CH", ["チャ", null, "チュ", "チェ", "チョ"]],
+        ["SH/SY", ["シャ", null, "シュ", "シェ", "ショ"]],
+        ["J", ["ジャ", null, "ジュ", "ジェ", "ジョ"]],
+      ];
+
+      const rBtn = (item) => {
+        if (!item) return `<td class="tbl-right-empty border border-white/60"></td>`;
+        const char = Array.isArray(item) ? item[0] : item;
+        const sub = Array.isArray(item) ? item[1] : "";
+        const subHTML = sub ? `<span class="text-[10px] font-bold ml-0.5 text-slate-700">${sub}</span>` : "";
+        if (interactive) {
+          return `<td class="tbl-right-cell border border-white/60 p-0">
+            <button type="button" onclick="insertChar('${char}')" class="char-btn w-full h-full py-1.5 px-1 flex items-center justify-center hover:bg-rose-200 cursor-pointer" title="Klik untuk memasukkan ${char}">
+              <span class="jp-font font-bold text-sm sm:text-base">${char}</span>${subHTML}
+            </button>
+          </td>`;
+        }
+        return `<td class="tbl-right-cell border border-white/60 py-1.5 px-1">
+          <span class="jp-font font-bold text-sm sm:text-base">${char}</span>${subHTML}
+        </td>`;
+      };
+
+      const rightTable = `
+        <table class="w-full border-collapse text-center text-xs sm:text-sm border border-white/60 shadow-sm">
+          <thead>
+            <tr>
+              <th class="tbl-right-hdr border border-white/70 p-1.5 w-14"></th>
+              <th class="tbl-right-hdr border border-white/70 p-1.5 font-bold">a</th>
+              <th class="tbl-right-hdr border border-white/70 p-1.5 font-bold">i</th>
+              <th class="tbl-right-hdr border border-white/70 p-1.5 font-bold">U</th>
+              <th class="tbl-right-hdr border border-white/70 p-1.5 font-bold">e</th>
+              <th class="tbl-right-hdr border border-white/70 p-1.5 font-bold">O</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rightRows.map(([label, cols]) => `
+              <tr>
+                <th class="tbl-right-hdr border border-white/70 p-1 font-bold text-xs">${label}</th>
+                ${cols.map(c => rBtn(c)).join("")}
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      `;
+
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
+          <div class="overflow-x-auto table-scroll">${leftTable}</div>
+          <div class="overflow-x-auto table-scroll">${rightTable}</div>
+        </div>
+      `;
+    }
+
+    // Render Reference Tables on load
+    document.getElementById("ref-table-materi").innerHTML = buildReferenceTableHTML(false);
+    document.getElementById("ref-table-kuis").innerHTML = buildReferenceTableHTML(true);
+
+    // ================= TAB NAVIGATION =================
+    function switchTab(tab) {
+      const mSec = document.getElementById("section-materi");
+      const kSec = document.getElementById("section-kuis");
+      const mBtn = document.getElementById("tab-materi");
+      const kBtn = document.getElementById("tab-kuis");
+
+      if (tab === "materi") {
+        mSec.classList.remove("hidden");
+        kSec.classList.add("hidden");
+        mBtn.className = "flex-1 sm:flex-initial px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-orange-500 text-white shadow";
+        kBtn.className = "flex-1 sm:flex-initial px-4 py-2 rounded-lg text-sm font-semibold transition-all text-slate-300 hover:text-white";
+      } else {
+        kSec.classList.remove("hidden");
+        mSec.classList.add("hidden");
+        kBtn.className = "flex-1 sm:flex-initial px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-orange-500 text-white shadow";
+        mBtn.className = "flex-1 sm:flex-initial px-4 py-2 rounded-lg text-sm font-semibold transition-all text-slate-300 hover:text-white";
+        renderQuestion();
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // ================= INPUT & VIRTUAL KEYBOARD =================
+    function insertChar(char) {
+      const input = document.getElementById("quiz-input");
+      if (answeredMap[currentIndex]) return; // lock after checked
+      input.value += char;
+      input.focus();
+    }
+
+    function backspaceChar() {
+      const input = document.getElementById("quiz-input");
+      if (answeredMap[currentIndex]) return;
+      input.value = input.value.slice(0, -1);
+      input.focus();
+    }
+
+    function clearInput() {
+      const input = document.getElementById("quiz-input");
+      if (answeredMap[currentIndex]) return;
+      input.value = "";
+      input.focus();
+    }
+
+    // Allow Enter key to check or go next
+    document.getElementById("quiz-input").addEventListener("keydown", function (e) {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        if (answeredMap[currentIndex]) {
+          nextQuestion();
+        } else {
+          checkAnswer();
+        }
+      }
+    });
+
+    // ================= QUIZ LOGIC =================
+    function renderPills() {
+      const container = document.getElementById("quiz-pills");
+      container.innerHTML = quizData.map((q, idx) => {
+        let cls = "bg-slate-100 text-slate-700 border-slate-300 hover:bg-slate-200";
+        if (answeredMap[idx]) {
+          cls = answeredMap[idx].isCorrect
+            ? "bg-emerald-500 text-white border-emerald-600"
+            : "bg-rose-500 text-white border-rose-600";
+        }
+        if (idx === currentIndex) {
+          cls += " ring-2 ring-orange-400 ring-offset-1 font-extrabold";
+        }
+        return `<button onclick="goToQuestion(${idx})" class="w-8 h-8 rounded-lg border text-xs font-bold transition ${cls}">${idx + 1}</button>`;
+      }).join("");
+    }
+
+    function renderQuestion() {
+      const q = quizData[currentIndex];
+      document.getElementById("quiz-card").classList.remove("hidden");
+      document.getElementById("quiz-result").classList.add("hidden");
+
+      document.getElementById("quiz-counter").textContent = `Soal ${currentIndex + 1} / ${quizData.length}`;
+      document.getElementById("quiz-score-badge").textContent = `Skor: ${score}`;
+      document.getElementById("quiz-progress").style.width = `${((currentIndex + 1) / quizData.length) * 100}%`;
+      document.getElementById("quiz-question-name").textContent = q.name;
+
+      const input = document.getElementById("quiz-input");
+      const feedback = document.getElementById("quiz-feedback");
+      const btnCheck = document.getElementById("btn-check");
+      const btnNext = document.getElementById("btn-next");
+
+      const prevState = answeredMap[currentIndex];
+      if (prevState) {
+        input.value = prevState.userAns;
+        input.disabled = true;
+        btnCheck.classList.add("hidden");
+        btnNext.classList.remove("hidden");
+        btnNext.textContent = currentIndex === quizData.length - 1 ? "Lihat Skor Akhir →" : "Soal Berikutnya →";
+        showFeedback(prevState.isCorrect, q);
+      } else {
+        input.value = "";
+        input.disabled = false;
+        feedback.classList.add("hidden");
+        btnCheck.classList.remove("hidden");
+        btnNext.classList.add("hidden");
+      }
+
+      renderPills();
+    }
+
+    function showFeedback(isCorrect, q) {
+      const feedback = document.getElementById("quiz-feedback");
+      feedback.classList.remove("hidden", "bg-emerald-50", "border-emerald-300", "text-emerald-900", "bg-rose-50", "border-rose-300", "text-rose-900");
+
+      if (isCorrect) {
+        feedback.classList.add("bg-emerald-50", "border-emerald-300", "text-emerald-900");
+        feedback.innerHTML = `
+          <div class="font-bold text-base mb-1">✅ Benar! Hebat!</div>
+          <p>Jawaban: <strong class="jp-font text-lg">${q.display}</strong> <em>(${q.romaji})</em></p>
+          <p class="mt-1 text-slate-700">${q.explanation}</p>
+        `;
+      } else {
+        feedback.classList.add("bg-rose-50", "border-rose-300", "text-rose-900");
+        feedback.innerHTML = `
+          <div class="font-bold text-base mb-1">❌ Kurang tepat!</div>
+          <p>Jawaban yang benar: <strong class="jp-font text-lg text-rose-700">${q.display}</strong> <em>(${q.romaji})</em></p>
+          <p class="mt-1 text-slate-700">${q.explanation}</p>
+        `;
+      }
+    }
+
+    function checkAnswer() {
+      const input = document.getElementById("quiz-input");
+      const userAns = input.value.trim().replace(/\s+/g, "");
+      if (!userAns) {
+        input.focus();
+        input.classList.add("border-rose-500");
+        setTimeout(() => input.classList.remove("border-rose-500"), 800);
+        return;
+      }
+
+      const q = quizData[currentIndex];
+      const isCorrect = q.accepted.includes(userAns);
+      answeredMap[currentIndex] = { userAns, isCorrect };
+      if (isCorrect) score++;
+
+      renderQuestion();
+    }
+
+    function nextQuestion() {
+      if (currentIndex < quizData.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        // Show final score
+        document.getElementById("quiz-card").classList.add("hidden");
+        document.getElementById("quiz-result").classList.remove("hidden");
+        const pct = Math.round((score / quizData.length) * 100);
+        document.getElementById("result-text").innerHTML = `
+          Kamu berhasil menjawab benar <strong>${score} dari ${quizData.length}</strong> soal (<strong>${pct}%</strong>).
+        `;
+      }
+    }
+
+    function prevQuestion() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    }
+
+    function goToQuestion(idx) {
+      currentIndex = idx;
+      renderQuestion();
+    }
+
+    function restartQuiz() {
+      currentIndex = 0;
+      score = 0;
+      answeredMap = {};
+      renderQuestion();
+    }
+  </script>
+</body>
+</html>
